@@ -2,7 +2,7 @@
 
 - **Generated:** 2026-12-01
 - **MCP server:** `zui` (serverInfo name `zui-mcp`, serverInfo version `0.0.1`), `https://dot-ui-mcp-50047012895.development.catalystappsail.in/mcp`
-- **Package versions used:** Not retrievable. None of `@zui/components-react`, `@zui/view-react`, `@zui/behaviour`, `@zui/behaviour-react`, `@zui/config`, `@zui/css` is installed in this environment (the repository is empty and the `@zui` registry is not reachable), so no installed version could be read and no name could be confirmed against a package.
+- **Package versions used:** Not retrievable. Scope: `@zui/components-react` (and `@zui/css`, `@zui/config` as its documented peers). `@zui/components-react` is not installed in this environment (the repository is empty and the `@zui` registry is not reachable), so no installed version could be read and no name could be confirmed against a package.
 - **What the server states about versions (not installed versions):** `guide/installation` says the packages are temporary pre-releases published under the tag `temp`; `@zui/view` and `@zui/view-*` are `1.0.0-temp.N`, the other packages `0.1.0-temp.N`. `guide/migrate` says "`@temp`, up to `1.0.0-temp.17`".
 - **Sources:** the `zui` MCP server only (tools `zui_get`, `zui_search`, `zui_theme`). Package confirmation: not done (see above). Where a value is not served by the server, this file says "Not documented".
 
@@ -10,15 +10,12 @@
 
 zui is an internal component library: React is the validated target and Vue, Svelte, Angular, plain HTML and web components are generated from the same anatomy (`guide/components`). Components come in four tiers: primitives, molecules, organisms and patterns. Tokens are CSS variables named `--dot-*`.
 
-How the packages relate (from `guide/behaviour` and `guide/installation`):
+This reference covers `@zui/components-react` only. Per `guide/installation`, it re-exports every component, so every import below comes from it; the view and behaviour packages are not used or documented here (the server names them as peers of ready components). Packages in scope:
 
 | Package | Role as documented |
 |---|---|
-| `@zui/view-react` | The components for React: markup and props, no state of its own. Holds no CSS. |
 | `@zui/css` | All styles and tokens as CSS; `@zui/css/nxt.css` is the design system. |
-| `@zui/behaviour` | Framework-free state machines: generic behaviours and one recipe per ready component. |
-| `@zui/behaviour-react` | The glue between a recipe and React (hooks, `bind`). |
-| `@zui/components-react` | Ready components: each view bound to its recipe, with the config of the nearest `DotProvider`. Re-exports every view; the plain view is at `@zui/components-react/view`. |
+| `@zui/components-react` | The components, with behaviour already connected and the config of the nearest `DotProvider`. Import everything from it. |
 | `@zui/config` | Listed as a peer of ready components. Its own content is Not documented by the server. The `DotProvider` config is described as giving defaults for props, `classNames`, `styles`, `slotProps`, `slots`, strings, an icons map, the layer root, language and direction, and behaviour options. |
 
 Rules the server states: one `DotProvider` at the root; customize in the order props, `Flex` layout, theme tokens, `classNames`/`styles` on parts, inline `style` last; never import another UI library (`mcp/rules`).
@@ -149,8 +146,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Accordion
 
-- **Import:** `import { Accordion } from "@zui/view-react"`; ready: `import { Accordion } from "@zui/components-react"` (recipe `disclosure`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: molecule
+- **Import:** `import { Accordion } from "@zui/components-react"` (recipe `disclosure`)
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A list of entries, each a heading with a button that opens and closes its panel.
 - **Variants and options:** `variant` `default` | `contained` | `separated` | `solid` [default "default"]; `size` `sm` | `md` [default "md"]; `indicatorPlacement` `start` | `end` [default "end"]; `id` (string)
 - **Content and text props:** `headingLevel` `1` | `2` | `3` | `4` | `5` | `6` [default "3"]
@@ -162,8 +159,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### AlertDialog
 
-- **Import:** `import { AlertDialog } from "@zui/view-react"`; ready: `import { AlertDialog } from "@zui/components-react"` (recipe `alertDialog`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: organism
+- **Import:** `import { AlertDialog } from "@zui/components-react"` (recipe `alertDialog`)
+- **Package / tier:** `@zui/components-react`; tier: organism
 - **Purpose:** A modal message that needs an answer before the user goes on, such as confirming a delete.
 - **Variants and options:** `id` (string); `size` `sm` | `md` [default "sm"]; `tone` `danger` | `warning` | `info` [default "info"]
 - **Content and text props:** `icon` 680 values (list not reproduced here; read it with zui_get); `titleText` (string); `descriptionText` (string); `confirmText` (string); `cancelText` (string); `children`
@@ -175,8 +172,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### AppShell
 
-- **Import:** `import { AppShell } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: pattern
+- **Import:** `import { AppShell } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: pattern
 - **Purpose:** The page frame: header, side navigation, main area, side panel and footer.
 - **Variants and options:** `navMode` `side` | `overlay` [default "side"]; `navWidth` `narrow` | `medium` | `wide` [default "medium"]; `asideWidth` `narrow` | `medium` | `wide` [default "medium"]; `padding` `none` | `sm` | `md` | `lg` [default "md"]; `isHeaderSticky` (boolean) [default true]
 - **Content and text props:** `headerContent`; `navContent`; `asideContent`; `footerContent`; `children`; `asideLabel` (string)
@@ -187,8 +184,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### AttachmentGroup
 
-- **Import:** `import { AttachmentGroup } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: molecule
+- **Import:** `import { AttachmentGroup } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A named group that lays a set of AttachmentThumbnail tiles out in a row or a stack, for example the files waiting under a chat box or the files of a ticket.
 - **Variants and options:** `orientation` `horizontal` | `vertical` [default "horizontal"]; `spacing` `sm` | `md` | `lg` [default "md"]
 - **Content and text props:** `children`
@@ -198,8 +195,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### AttachmentThumbnail
 
-- **Import:** `import { AttachmentThumbnail } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: molecule
+- **Import:** `import { AttachmentThumbnail } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A small tile for one file: a thumbnail or a file type badge, the file name, its size, and optional open, download and remove buttons with upload progress and failure words.
 - **Variants and options:** `status` `idle` | `uploading` | `processing` | `ready` | `failed` [default "ready"]; `size` `xs` | `sm` | `md` | `lg` [default "md"]; `orientation` `vertical` | `horizontal` [default "vertical"]; `pressArea` `name` | `tile` [default "name"]
 - **Content and text props:** `fileSize` (string); `fileType` (string); `src` (string); `loadingContent`; `progressLabel` (string); `errorText` (string); `removeLabel` (string); `downloadLabel` (string)
@@ -210,8 +207,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Avatar
 
-- **Import:** `import { Avatar } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { Avatar } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A small picture or set of initials that stands for a person or a thing.
 - **Variants and options:** `name` (string); `size` `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` | `4xl` | `5xl` | `6xl` [default "3xl"]; `shape` `circle` | `square` [default "circle"]; `tone` `neutral` | `accent` | `danger` | `success` | `warning` | `info` [default "neutral"]; `presence` `online` | `away` | `busy` | `offline`; `badgeTone` `neutral` | `accent` | `danger` | `success` | `warning` | `info` [default "accent"]; `badgeSize` `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` | `4xl` | `5xl` | `6xl` [default "xl"]; `badgePlacement` `block-start-inline-start` | `block-start-inline-end` | `block-end-inline-start` | `block-end-inline-end` [default "block-start-inline-end"]; `statusPlacement` `block-start-inline-start` | `block-start-inline-end` | `block-end-inline-start` | `block-end-inline-end` [default "block-end-inline-end"]
 - **Content and text props:** `src` (string); `alt` (string); `fallbackText` (string); `statusContent`; `statusLabel` (string); `fallbackIcon` 680 values (list not reproduced here; read it with zui_get) [default "user"]; `badgeIcon` 680 values (list not reproduced here; read it with zui_get); `badgeLabel` (string)
@@ -222,8 +219,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### AvatarGroup
 
-- **Import:** `import { AvatarGroup } from "@zui/view-react"`; ready: `import { AvatarGroup } from "@zui/components-react"` (recipe `avatarGroup`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: molecule
+- **Import:** `import { AvatarGroup } from "@zui/components-react"` (recipe `avatarGroup`)
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A row of overlapping faces with a +N button for the people who do not fit.
 - **Variants and options:** `size` `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` [default "3xl"]; `shape` `circle` | `square` [default "circle"]; `spacing` `sm` | `md` | `lg` [default "md"]; `anchorX` (number); `offset` `none` | `xs` | `sm` | `md` | `lg`; `anchorY` (number); `strategy` `fixed` | `absolute` | `static` [default "fixed"]; `presentation` `auto` | `popover` | `sheet` [default "auto"]; `sheetHandle` `none` | `grabber` [default "grabber"]; `placement` `top` | `top-start` | `top-end` | `bottom` | `bottom-start` | `bottom-end` | `left` | `left-start` | `left-end` | `right` | `right-start` | `right-end` | `start` | `end` [default "bottom"]; `id` (string)
 - **Content and text props:** `overflowText` (string); `overflowLabel` (string); `sheetTitleText` (string); `sheetCloseLabel` (string); `sheetBackLabel` (string); `overflowContent`
@@ -235,8 +232,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### AvatarItem
 
-- **Import:** `import { AvatarItem } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: molecule
+- **Import:** `import { AvatarItem } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** An avatar next to a name, an optional second line and optional end content.
 - **Variants and options:** `name` (string); `size` `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` | `4xl` | `5xl` | `6xl` [default "3xl"]; `presence` `online` | `away` | `busy` | `offline`
 - **Content and text props:** `description` (string); `descriptionContent`; `src` (string); `statusContent`; `statusLabel` (string)
@@ -246,8 +243,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Backdrop
 
-- **Import:** `import { Backdrop } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { Backdrop } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** The dimmed overlay behind a dialog, drawer or menu: a layer fixed over the whole viewport that dims the page and takes the click.
 - **Variants and options:** `isDimmed` (boolean) [default true]
 - **States:** props `isOpen` (boolean) [default true]; flags written: `data-dot-open`, `data-dot-dimmed`
@@ -257,8 +254,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Badge
 
-- **Import:** `import { Badge } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { Badge } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A small label that shows a status or a count.
 - **Variants and options:** `tone` `neutral` | `accent` | `danger` | `success` | `warning` | `info` [default "neutral"]; `size` `sm` | `md` | `lg` [default "md"]; `variant` `soft` | `solid` | `outline` | `ghost` [default "soft"]
 - **Content and text props:** `children`
@@ -268,8 +265,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Band
 
-- **Import:** `import { Band } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { Band } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A horizontal strip across the top of the content, with a start region and an end region.
 - **Variants and options:** `variant` `global` | `primary` | `secondary` [default "primary"]; `isSticky` (boolean); `border` `none` | `block-start` | `end` | `block-end` | `start` | `all` [default "block-end"]
 - **States:** no state props; flags written: `data-dot-sticky`
@@ -278,8 +275,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Banner
 
-- **Import:** `import { Banner } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: molecule
+- **Import:** `import { Banner } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A message bar that tells the user something about the page or a task, for example a saved change or a problem to fix.
 - **Variants and options:** `tone` `info` | `success` | `warning` | `danger` | `neutral` | `accent`; `variant` `banner` | `section` | `inline`; `closeIconLabel` (string); `actionLabel` (string)
 - **Content and text props:** `title` (string); `description` (string); `iconLabel` (string)
@@ -290,8 +287,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Board
 
-- **Import:** `import { Board } from "@zui/view-react"`; ready: `import { Board } from "@zui/components-react"` (recipe `board`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: pattern
+- **Import:** `import { Board } from "@zui/components-react"` (recipe `board`)
+- **Package / tier:** `@zui/components-react`; tier: pattern
 - **Purpose:** A board of columns, or lanes when vertical, each with a title, a count, buttons, status rows and the items the app draws.
 - **Variants and options:** `orientation` `horizontal` | `vertical` [default "horizontal"]; `connectorShape` `elbow` | `straight` | `curve` [default "elbow"]; `columnWidth` `narrow` | `medium` | `wide` [default "medium"]; `density` `compact` | `default` [default "default"]; `id` (string)
 - **Content and text props:** `value` (list of string); `highlightedValue` (string); `addLabel` (string); `collapseLabel` (string); `emptyText` (string); `loadingText` (string); `errorText` (string); `retryText` (string); `statusLabel` (string); `draggedValue` (string); `dropTargetValue` (string)
@@ -303,8 +300,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Box
 
-- **Import:** `import { Box } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { Box } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A plain wrapper that sets space, size, background, border, corner radius and shadow around its children.
 - **Variants and options:** `padding` `none` | `2xs` | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` | `4xl`; `paddingInline` `none` | `2xs` | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` | `4xl`; `paddingBlock` `none` | `2xs` | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` | `4xl`; `paddingBlockStart` `none` | `2xs` | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` | `4xl`; `paddingBlockEnd` `none` | `2xs` | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` | `4xl`; `paddingStart` `none` | `2xs` | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` | `4xl`; `paddingEnd` `none` | `2xs` | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` | `4xl`; `margin` `none` | `2xs` | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` | `4xl`; `marginInline` `none` | `2xs` | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` | `4xl`; `marginBlock` `none` | `2xs` | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` | `4xl`; `marginBlockStart` `none` | `2xs` | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` | `4xl`; `marginBlockEnd` `none` | `2xs` | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` | `4xl`; `marginStart` `none` | `2xs` | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` | `4xl`; `marginEnd` `none` | `2xs` | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` | `4xl`; `width` `auto` | `full`; `height` `auto` | `full`; `background` `none` | `canvas` | `subtle` | `muted` | `surface` | `surface-raised` | `inverse` | `overlay`; `borderColor` `none` | `subtle` | `default` | `strong` | `accent`; `border` `none` | `solid`; `borderBlockStart` `none` | `solid`; `borderBlockEnd` `none` | `solid`; `borderStart` `none` | `solid`; `borderEnd` `none` | `solid`; `radius` `none` | `chip` | `control` | `card` | `dialog` | `pill`; `shadow` `xs` | `sm` | `md` | `lg` | `xl`; `display` `block` | `inline` | `inline-block` | `contents` | `none`; `overflow` `visible` | `hidden` | `auto`; `position` `static` | `relative` | `absolute` | `sticky`; `inset` `none` | `2xs` | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` | `4xl`; `insetBlockStart` `none` | `2xs` | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` | `4xl`; `insetBlockEnd` `none` | `2xs` | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` | `4xl`; `insetStart` `none` | `2xs` | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` | `4xl`; `insetEnd` `none` | `2xs` | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` | `4xl`; `minWidth` `auto` | `full` | `xs` | `sm` | `md` | `lg` | `xl`; `maxWidth` `auto` | `full` | `xs` | `sm` | `md` | `lg` | `xl`; `minHeight` `auto` | `full` | `xs` | `sm` | `md` | `lg` | `xl`; `maxHeight` `auto` | `full` | `xs` | `sm` | `md` | `lg` | `xl`; `hasBrowserStyle` (boolean)
 - **Content and text props:** `children`
@@ -314,8 +311,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Breadcrumb
 
-- **Import:** `import { Breadcrumb } from "@zui/view-react"`; ready: `import { Breadcrumb } from "@zui/components-react"` (recipe `breadcrumb`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: molecule
+- **Import:** `import { Breadcrumb } from "@zui/components-react"` (recipe `breadcrumb`)
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A trail of places that shows where the user is in a deep structure and lets them go back up.
 - **Variants and options:** `separator` `slash` | `dash` | `chevron` [default "slash"]; `placement` `top` | `top-start` | `top-end` | `bottom` | `bottom-start` | `bottom-end` | `left` | `left-start` | `left-end` | `right` | `right-start` | `right-end` | `start` | `end` [default "bottom"]; `strategy` `fixed` | `absolute` | `static` [default "fixed"]; `presentation` `auto` | `popover` | `sheet` [default "auto"]; `sheetHandle` `none` | `grabber` [default "grabber"]; `offset` `none` | `xs` | `sm` | `md` | `lg`; `id` (string)
 - **Content and text props:** `sheetTitleText` (string); `sheetCloseLabel` (string); `sheetBackLabel` (string); `overflowLabel` (string)
@@ -327,8 +324,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### BulkActionBar
 
-- **Import:** `import { BulkActionBar } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: pattern
+- **Import:** `import { BulkActionBar } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: pattern
 - **Purpose:** A floating bar that shows while rows are selected: the selection count, an optional select-all action, the app's actions and a clear button.
 - **Variants and options:** `position` `sticky` | `fixed` | `static` [default "sticky"]; `size` `sm` | `md` [default "md"]; `id` (string)
 - **Content and text props:** `countText` (string); `selectAllText` (string); `clearLabel` (string); `children`
@@ -339,8 +336,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Button
 
-- **Import:** `import { Button } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { Button } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A button with variant, size, tone and shape, optional start and end content, and a loading state.
 - **Variants and options:** `variant` `solid` | `soft` | `outline` | `ghost` | `link` [default "outline"]; `size` `xs` | `sm` | `md` | `lg` [default "md"]; `tone` `neutral` | `accent` | `danger` | `success` | `warning` | `info`; `shape` `rounded` | `pill` [default "rounded"]; `width` `auto` | `full` [default "auto"]; `loadingPlacement` `start` | `end` | `overlay` [default "overlay"]; `type` `button` | `submit` | `reset` [default "button"]; `elementKind` `button` | `link` | `other`
 - **Content and text props:** `loadingLabel` (string); `children`
@@ -350,8 +347,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### ButtonGroup
 
-- **Import:** `import { ButtonGroup } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: molecule
+- **Import:** `import { ButtonGroup } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A named row or stack of related action buttons, such as Save, Save as draft and Cancel, or a bar of joined buttons that share one border.
 - **Variants and options:** `orientation` `horizontal` | `vertical` [default "horizontal"]; `gap` `none` | `xs` | `sm` | `md` [default "sm"]; `isAttached` (boolean); `width` `auto` | `full` [default "auto"]; `size` `xs` | `sm` | `md` | `lg` [default "md"]; `variant` `solid` | `soft` | `outline` | `ghost` [default "outline"]; `tone` `neutral` | `accent` | `danger` | `success` | `warning` | `info`
 - **Content and text props:** `children`
@@ -362,8 +359,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Calendar
 
-- **Import:** `import { Calendar } from "@zui/view-react"`; ready: `import { Calendar } from "@zui/components-react"` (recipe `dateGrid`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: molecule
+- **Import:** `import { Calendar } from "@zui/components-react"` (recipe `dateGrid`)
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A month grid for picking days: one day, many days, or a start and an end.
 - **Variants and options:** `selectionMode` `single` | `multiple` | `range` [default "single"]; `firstDayOfWeek` `sun` | `mon` | `tue` | `wed` | `thu` | `fri` | `sat` [default "sun"]; `min` (string); `max` (string); `size` `sm` | `md` | `lg` [default "md"]; `selectedShape` `circle` | `square` [default "circle"]; `id` (string)
 - **Content and text props:** `today` (string); `disabledDates` (list of string); `weekdayLabels` (list of string); `monthLabels` (list of string); `titleText` (string); `prevLabel` (string); `nextLabel` (string); `footerContent`
@@ -375,8 +372,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Card
 
-- **Import:** `import { Card } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: molecule
+- **Import:** `import { Card } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A framed block of related content: optional media, a header with title, description and actions, a body and a footer.
 - **Variants and options:** `titleLevel` `2` | `3` | `4` | `5` | `6` [default "3"]; `variant` `outline` | `soft` [default "outline"]; `shadow` `xs` | `sm` | `md`; `padding` `sm` | `md` | `lg` [default "md"]; `selectionMode` `none` | `single` | `multiple` [default "none"]; `isDisabled` (boolean); `href` (string)
 - **Content and text props:** `titleText` (string); `descriptionText` (string); `headerContent`; `actionContent`; `mediaContent`; `footerContent`; `actionLabel` (string); `children`
@@ -387,8 +384,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Cascader
 
-- **Import:** `import { Cascader } from "@zui/view-react"`; ready: `import { Cascader } from "@zui/components-react"` (recipe `cascader`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: organism
+- **Import:** `import { Cascader } from "@zui/components-react"` (recipe `cascader`)
+- **Package / tier:** `@zui/components-react`; tier: organism
 - **Purpose:** A field that picks a value from nested levels, shown side by side or one level at a time, with the chosen path in the field.
 - **Variants and options:** `id` (string); `layout` `columns` | `drilldown` [default "columns"]; `isInline` (boolean); `isMultiple` (boolean); `separator` `slash` | `dash` | `chevron` [default "chevron"]; `size` `sm` | `md` | `lg` [default "md"]; `variant` `outline` | `soft` [default "outline"]; `placement` `top` | `top-start` | `top-end` | `bottom` | `bottom-start` | `bottom-end` | `left` | `left-start` | `left-end` | `right` | `right-start` | `right-end` | `start` | `end` [default "bottom-start"]; `strategy` `fixed` | `absolute` | `static` [default "fixed"]; `presentation` `auto` | `popover` | `sheet` [default "auto"]; `sheetHandle` `none` | `grabber` [default "grabber"]; `offset` `none` | `xs` | `sm` | `md` | `lg`
 - **Content and text props:** `activePath` (list of string); `sheetTitleText` (string); `sheetCloseLabel` (string); `sheetBackLabel` (string); `placeholder` (string); `searchPlaceholderText` (string); `rootText` (string); `emptyText`; `label`; `helperText`; `errorText`; `footerContent`; `optionalText` (string); `requiredText` (string); `searchLabel` (string); `clearLabel` (string); `removeLabel` (string); `loadingLabel` (string); `statusLabel` (string); `backLabel` (string); `triggerLabel` (string); `overflowLabel` (string)
@@ -400,8 +397,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Checkbox
 
-- **Import:** `import { Checkbox } from "@zui/view-react"`; ready: `import { Checkbox } from "@zui/components-react"` (recipe `toggle`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: primitive
+- **Import:** `import { Checkbox } from "@zui/components-react"` (recipe `toggle`)
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A labelled checkbox on a visually hidden native checkbox, with a box that shows a check or a dash, optional helper text and an optional error message.
 - **Variants and options:** `size` `sm` | `md` | `lg` [default "md"]; `variant` `ghost` | `outline` [default "ghost"]; `requiredMark` `show` | `hide` [default "show"]; `id` (string)
 - **Content and text props:** `optionalText` (string); `requiredText` (string); `label`; `helperText`; `errorText`
@@ -413,8 +410,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### CheckboxGroup
 
-- **Import:** `import { CheckboxGroup } from "@zui/view-react"`; ready: `import { CheckboxGroup } from "@zui/components-react"` (recipe `checkboxGroup`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: molecule
+- **Import:** `import { CheckboxGroup } from "@zui/components-react"` (recipe `checkboxGroup`)
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A labelled group of checkboxes, drawn from a list of items.
 - **Variants and options:** `orientation` `vertical` | `horizontal` [default "vertical"]; `size` `sm` | `md` | `lg` [default "md"]; `variant` `ghost` | `outline` [default "ghost"]; `layout` `stack` | `grid` [default "stack"]; `columns` `1` | `2` | `3` | `4` | `5` | `6` | `12`; `minItemWidth` `narrow` | `medium` | `wide` | `wider` | `widest`; `name` (string); `id` (string)
 - **Content and text props:** `requiredText` (string); `optionalText` (string); `label`; `helperText`; `errorText`; `children`
@@ -426,8 +423,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Chip
 
-- **Import:** `import { Chip } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: molecule
+- **Import:** `import { Chip } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A removable tag: a text with an icon delete trigger, toned by meaning.
 - **Variants and options:** `tone` `neutral` | `accent` | `danger` | `success` | `warning` | `info` [default "info"]; `isInvalid` (boolean); `size` `sm` | `md` | `lg` [default "md"]; `variant` `soft` | `solid` | `outline` | `ghost` [default "soft"]; `shape` `rounded` | `pill` [default "pill"]
 - **Content and text props:** `value` (string); `icon` 680 values (list not reproduced here; read it with zui_get); `removeLabel` (string); `children`
@@ -438,8 +435,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Code
 
-- **Import:** `import { Code } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { Code } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A short piece of code inside a sentence, such as a file name, a command or a prop name, in a monospace font on a soft chip.
 - **Variants and options:** `size` `sm` | `md` | `lg` [default "md"]; `variant` `soft` | `outline` | `ghost` [default "soft"]; `tone` `neutral` | `accent` | `danger` | `success` | `warning` | `info`
 - **Content and text props:** `children`
@@ -449,8 +446,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### CodeBlock
 
-- **Import:** `import { CodeBlock } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: molecule
+- **Import:** `import { CodeBlock } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A block of code with a header (file name, language, copy button), optional line numbers and a scrolling body.
 - **Variants and options:** `maxBlockSize` `none` | `list` [default "none"]; `size` `sm` | `md` [default "md"]
 - **Content and text props:** `code` (string); `language` (string); `title` (string); `label` (string); `copyLabel` (string); `copiedLabel` (string); `children`
@@ -461,8 +458,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### ColumnManager
 
-- **Import:** `import { ColumnManager } from "@zui/view-react"`; ready: `import { ColumnManager } from "@zui/components-react"` (recipe `columnManager`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: pattern
+- **Import:** `import { ColumnManager } from "@zui/components-react"` (recipe `columnManager`)
+- **Package / tier:** `@zui/components-react`; tier: pattern
 - **Purpose:** A list of table columns where people choose which ones show, pin some and change the order.
 - **Variants and options:** `id` (string); `size` `sm` | `md` [default "md"]
 - **Content and text props:** `columnOrder` (list of string); `searchPlaceholderText` (string); `searchLabel` (string); `clearSearchLabel` (string); `resetText` (string); `countText` (string); `pinLabel` (string); `handleLabel` (string); `statusLabel` (string); `emptyText` (string)
@@ -474,8 +471,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Combobox
 
-- **Import:** `import { Combobox } from "@zui/view-react"`; ready: `import { Combobox } from "@zui/components-react"` (recipe `combobox`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: organism
+- **Import:** `import { Combobox } from "@zui/components-react"` (recipe `combobox`)
+- **Package / tier:** `@zui/components-react`; tier: organism
 - **Purpose:** An editable text field with a popup list of options that match the text.
 - **Variants and options:** `id` (string); `placement` `top` | `top-start` | `top-end` | `bottom` | `bottom-start` | `bottom-end` | `left` | `left-start` | `left-end` | `right` | `right-start` | `right-end` | `start` | `end` [default "bottom"]; `strategy` `fixed` | `absolute` | `static` [default "fixed"]; `presentation` `auto` | `popover` | `sheet` [default "auto"]; `sheetHandle` `none` | `grabber` [default "grabber"]; `offset` `none` | `xs` | `sm` | `md` | `lg`; `anchorX` (number); `anchorY` (number); `size` `sm` | `md` | `lg` [default "md"]; `variant` `outline` | `soft` | `ghost` [default "outline"]; `shape` `rounded` | `pill` [default "rounded"]; `border` `all` | `block-end` | `start` | `none` [default "all"]
 - **Content and text props:** `sheetTitleText` (string); `sheetCloseLabel` (string); `sheetBackLabel` (string); `placeholder` (string); `optionalText` (string); `requiredText` (string); `emptyText`; `loadingLabel` (string); `statusLabel` (string); `clearLabel` (string); `triggerLabel` (string); `label`; `helperText`; `errorText`
@@ -487,8 +484,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### CommandPalette
 
-- **Import:** `import { CommandPalette } from "@zui/view-react"`; ready: `import { CommandPalette } from "@zui/components-react"` (recipe `commandPalette`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: pattern
+- **Import:** `import { CommandPalette } from "@zui/components-react"` (recipe `commandPalette`)
+- **Package / tier:** `@zui/components-react`; tier: pattern
 - **Purpose:** A search box over a dimmed page that finds and runs commands: a list of grouped results with icons and shortcut hints, and a footer of key hints.
 - **Variants and options:** `id` (string); `isContained` (boolean); `size` `sm` | `md` | `lg` [default "md"]; `presentation` `auto` | `popover` | `sheet` [default "auto"]
 - **Content and text props:** `placeholder` (string); `searchLabel` (string); `resultsLabel` (string); `clearLabel` (string); `loadingLabel` (string); `statusLabel` (string); `emptyText`
@@ -500,8 +497,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### CommentThread
 
-- **Import:** `import { CommentThread } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: organism
+- **Import:** `import { CommentThread } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: organism
 - **Purpose:** A discussion of comments and replies, each with the author, time, text and actions such as Reply, Edit, Delete and Like.
 - **Variants and options:** `size` `sm` | `md` [default "md"]; `variant` `ghost` | `outline` [default "ghost"]; `id` (string)
 - **Content and text props:** `label` (string); `editedText` (string); `savingText` (string); `retryText` (string); `sentText` (string); `deliveredText` (string); `readText` (string); `moreRepliesText` (string); `fewerRepliesText` (string); `footerContent`
@@ -512,8 +509,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### ControlShell
 
-- **Import:** `import { ControlShell } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { ControlShell } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** The box around a field-shaped control.
 - **Variants and options:** `size` `sm` | `md` | `lg` [default "md"]; `variant` `outline` | `soft` | `ghost` [default "outline"]; `shape` `rounded` | `pill` [default "rounded"]; `border` `all` | `block-end` | `start` | `none` [default "all"]
 - **Content and text props:** `children`
@@ -523,8 +520,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Conversation
 
-- **Import:** `import { Conversation } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: pattern
+- **Import:** `import { Conversation } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: pattern
 - **Purpose:** The frame of a chat: an optional header, a scrolling list of messages and a composer area at the bottom.
 - **Variants and options:** `maxBlockSize` `none` | `list` [default "none"]
 - **Content and text props:** `label` (string); `loadingText` (string); `jumpText` (string); `headerContent`; `footerContent`; `emptyText`; `children`
@@ -535,8 +532,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### CopyButton
 
-- **Import:** `import { CopyButton } from "@zui/view-react"`; ready: `import { CopyButton } from "@zui/components-react"` (recipe `copyButton`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: molecule
+- **Import:** `import { CopyButton } from "@zui/components-react"` (recipe `copyButton`)
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** An icon button that asks the app to copy something, then shows a check while the app says it is copied.
 - **Variants and options:** `size` `xs` | `sm` | `md` | `lg` [default "sm"]; `variant` `solid` | `soft` | `outline` | `ghost` [default "ghost"]; `tone` `neutral` | `accent` | `danger` | `success` | `warning` | `info`; `shape` `rounded` | `pill` [default "rounded"]
 - **Content and text props:** `buttonLabel` (string); `copiedLabel` (string); `icon` 680 values (list not reproduced here; read it with zui_get) [default "copy"]; `copiedIcon` 680 values (list not reproduced here; read it with zui_get) [default "check"]
@@ -548,8 +545,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### DataList
 
-- **Import:** `import { DataList } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: organism
+- **Import:** `import { DataList } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: organism
 - **Purpose:** A read-only list of facts: a label and its value, in a real description list.
 - **Variants and options:** `orientation` `vertical` | `horizontal` [default "vertical"]; `size` `sm` | `md` | `lg` [default "md"]; `variant` `plain` | `outline` | `soft` [default "plain"]; `columnCount` (number) [default 1]; `lineClamp` (number); `id` (string)
 - **Content and text props:** `emptyText` (string)
@@ -559,8 +556,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### DataTableToolbar
 
-- **Import:** `import { DataTableToolbar } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: pattern
+- **Import:** `import { DataTableToolbar } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: pattern
 - **Purpose:** The bar above a table: a title and count, a search box, a filter button with the number of active filters, the active filters as removable chips with a clear button, a view switcher spot, a column button and the page actions.
 - **Variants and options:** `searchVariant` `outline` | `ghost` [default "outline"]; `size` `sm` | `md` [default "md"]
 - **Content and text props:** `children`; `countContent`; `searchPlaceholderText` (string); `searchLabel` (string); `clearSearchLabel` (string); `filterText` (string); `clearFiltersText` (string); `removeFilterLabel` (string); `columnsLabel` (string); `viewContent`; `actionsContent`
@@ -571,8 +568,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### DatePicker
 
-- **Import:** `import { DatePicker } from "@zui/view-react"`; ready: `import { DatePicker } from "@zui/components-react"` (recipe `datePicker`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: organism
+- **Import:** `import { DatePicker } from "@zui/components-react"` (recipe `datePicker`)
+- **Package / tier:** `@zui/components-react`; tier: organism
 - **Purpose:** A field for one date with a calendar that opens under it.
 - **Variants and options:** `id` (string); `name` (string); `selectionMode` `single` | `range` [default "single"]; `size` `sm` | `md` | `lg` [default "md"]; `variant` `outline` | `soft` [default "outline"]; `placement` `top` | `top-start` | `top-end` | `bottom` | `bottom-start` | `bottom-end` | `left` | `left-start` | `left-end` | `right` | `right-start` | `right-end` | `start` | `end` [default "bottom-start"]; `min` (string); `max` (string); `firstDayOfWeek` `sun` | `mon` | `tue` | `wed` | `thu` | `fri` | `sat` [default "sun"]; `strategy` `fixed` | `absolute` | `static` [default "fixed"]; `presentation` `auto` | `popover` | `sheet` [default "auto"]; `sheetHandle` `none` | `grabber` [default "grabber"]; `anchorX` (number); `offset` `none` | `xs` | `sm` | `md` | `lg`; `anchorY` (number)
 - **Content and text props:** `label`; `placeholder` (string); `helperText`; `errorText`; `clearLabel` (string); `today` (string); `disabledDates` (list of string); `titleText` (string); `weekdayLabels` (list of string); `monthLabels` (list of string); `prevLabel` (string); `nextLabel` (string); `footerContent`; `sheetTitleText` (string); `sheetCloseLabel` (string); `sheetBackLabel` (string)
@@ -584,8 +581,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Dialog
 
-- **Import:** `import { Dialog } from "@zui/view-react"`; ready: `import { Dialog } from "@zui/components-react"` (recipe `dialog`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: organism
+- **Import:** `import { Dialog } from "@zui/components-react"` (recipe `dialog`)
+- **Package / tier:** `@zui/components-react`; tier: organism
 - **Purpose:** A centred modal window for a focused task: a title, a body and footer buttons.
 - **Variants and options:** `id` (string); `size` `sm` | `md` | `lg` | `xl` [default "md"]; `padding` `none` | `sm` | `md` | `lg` [default "md"]
 - **Content and text props:** `titleText` (string); `descriptionText` (string); `headerContent`; `footerContent`; `closeLabel` (string); `children`
@@ -597,8 +594,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Divider
 
-- **Import:** `import { Divider } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { Divider } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A line that splits content into groups, across or up and down, with an optional short label such as "Or".
 - **Variants and options:** `variant` `line` | `slash` | `dash` | `dot` | `icon` [default "line"]; `orientation` `horizontal` | `vertical` [default "horizontal"]; `labelPlacement` `start` | `center` | `end` [default "center"]; `strength` `subtle` | `default` | `strong` [default "default"]
 - **Content and text props:** `icon` 680 values (list not reproduced here; read it with zui_get); `label` (string)
@@ -608,8 +605,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### DotProvider
 
-- **Import:** `import { DotProvider } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { DotProvider } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A wrapper that marks a subtree as a dot scope and sets appearance, accent, density, motion, font family, dir and lang for everything inside it.
 - **Variants and options:** `appearance` `light` | `dark` | `system`; `accent` `blue` | `green` | `orange` | `red` | `yellow`; `density` `compact` | `regular` | `comfortable`; `motion` `full` | `reduced`
 - **Content and text props:** `fontFamily` (string); `fontFamilyMono` (string); `children`
@@ -619,8 +616,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### DropIndicator
 
-- **Import:** `import { DropIndicator } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { DropIndicator } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A thin accent line that shows where a moved item will land.
 - **Variants and options:** `orientation` `horizontal` | `vertical` [default "horizontal"]
 - **States:** Not documented
@@ -629,8 +626,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### EmptyState
 
-- **Import:** `import { EmptyState } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: molecule
+- **Import:** `import { EmptyState } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A centered block that tells the user there is nothing to show yet, with an optional icon, title, description and actions.
 - **Variants and options:** `size` `sm` | `md` | `lg` [default "md"]
 - **Content and text props:** `icon` 680 values (list not reproduced here; read it with zui_get); `titleText` (string); `descriptionText` (string); `headingLevel` `1` | `2` | `3` | `4` | `5` | `6` [default "2"]; `actionContent`
@@ -640,8 +637,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### EntityPicker
 
-- **Import:** `import { EntityPicker } from "@zui/view-react"`; ready: `import { EntityPicker } from "@zui/components-react"` (recipe `entityPicker`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: pattern
+- **Import:** `import { EntityPicker } from "@zui/components-react"` (recipe `entityPicker`)
+- **Package / tier:** `@zui/components-react`; tier: pattern
 - **Purpose:** A field to search and pick people or records, with avatar rows, groups such as Recent, and chips for many.
 - **Variants and options:** `id` (string); `isMultiple` (boolean); `size` `sm` | `md` | `lg` [default "md"]; `variant` `outline` | `soft` [default "outline"]; `placement` `top` | `top-start` | `top-end` | `bottom` | `bottom-start` | `bottom-end` | `left` | `left-start` | `left-end` | `right` | `right-start` | `right-end` | `start` | `end` [default "bottom"]; `strategy` `fixed` | `absolute` | `static` [default "fixed"]; `presentation` `auto` | `popover` | `sheet` [default "auto"]; `sheetHandle` `none` | `grabber` [default "grabber"]; `offset` `none` | `xs` | `sm` | `md` | `lg`
 - **Content and text props:** `sheetTitleText` (string); `sheetCloseLabel` (string); `sheetBackLabel` (string); `placeholder` (string); `emptyText`; `label`; `helperText`; `errorText`; `optionalText` (string); `requiredText` (string); `loadingLabel` (string); `statusLabel` (string); `clearLabel` (string); `removeLabel` (string); `triggerLabel` (string)
@@ -653,8 +650,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### ErrorText
 
-- **Import:** `import { ErrorText } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { ErrorText } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** The error message of an invalid form control, in the danger colour with a mark so colour is never the only sign.
 - **Variants and options:** `controlId` (string); `size` `caption` | `label-md` | `body-md` [default "caption"]
 - **Content and text props:** `cueText` (string); `children`
@@ -664,8 +661,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### FieldLabel
 
-- **Import:** `import { FieldLabel } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { FieldLabel } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** The visible name of a form control: a native label that points at the control, with an optional required mark and an optional hint.
 - **Variants and options:** `htmlFor` (string); `size` `caption` | `label-md` | `body-md` | `body-lg` | `heading-h5` [default "body-md"]; `weight` `regular` | `medium` | `semibold` | `bold` [default "regular"]
 - **Content and text props:** `optionalText` (string); `requiredText` (string); `children`
@@ -675,8 +672,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### FieldWrapper
 
-- **Import:** `import { FieldWrapper } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { FieldWrapper } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** The frame around a form control: an optional label above, the control in the middle, then optional helper text and an error message.
 - **Variants and options:** `controlId` (string)
 - **Content and text props:** `optionalText` (string); `requiredText` (string); `label`; `helperText`; `errorText`; `children`
@@ -687,8 +684,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Fieldset
 
-- **Import:** `import { Fieldset } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: molecule
+- **Import:** `import { Fieldset } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A group of related fields with a legend, an optional description and an error message.
 - **Variants and options:** `layout` `stack` | `grid` [default "stack"]; `columns` `1` | `2` | `3` | `4` | `5` | `6` | `12` [default "2"]; `minItemWidth` `narrow` | `medium` | `wide` | `wider` | `widest`; `gap` `sm` | `md` | `lg` [default "md"]; `variant` `ghost` | `outline` [default "ghost"]; `id` (string)
 - **Content and text props:** `requiredText` (string); `optionalText` (string); `legend`; `description`; `errorText`; `children`
@@ -698,8 +695,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### FilterBuilder
 
-- **Import:** `import { FilterBuilder } from "@zui/view-react"`; ready: `import { FilterBuilder } from "@zui/components-react"` (recipe `filterBuilder`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: pattern
+- **Import:** `import { FilterBuilder } from "@zui/components-react"` (recipe `filterBuilder`)
+- **Package / tier:** `@zui/components-react`; tier: pattern
 - **Purpose:** A query builder: rows of conditions, each with a field, an operator and a value, joined by and or or, with one level of groups.
 - **Variants and options:** `id` (string); `size` `sm` | `md` [default "sm"]; `presentation` `auto` | `popover` | `sheet` [default "auto"]; `sheetHandle` `none` | `grabber` [default "grabber"]
 - **Content and text props:** `highlightedFieldValue` (string); `highlightedOperatorValue` (string); `whereText` (string); `andText` (string); `orText` (string); `addConditionText` (string); `addGroupText` (string); `conditionLabel` (string); `removeLabel` (string); `fieldLabel` (string); `operatorLabel` (string); `sheetTitleText` (string); `sheetCloseLabel` (string); `sheetBackLabel` (string)
@@ -711,8 +708,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### FilterPanel
 
-- **Import:** `import { FilterPanel } from "@zui/view-react"`; ready: `import { FilterPanel } from "@zui/components-react"` (recipe `filterPanel`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: pattern
+- **Import:** `import { FilterPanel } from "@zui/components-react"` (recipe `filterPanel`)
+- **Package / tier:** `@zui/components-react`; tier: pattern
 - **Purpose:** Faceted filters: sections that open and close, each a checkbox or radio list with counts, a search box, show more and a clear button, and a footer with clear all and apply.
 - **Variants and options:** `id` (string); `headingLevel` `2` | `3` | `4` | `5` | `6` [default "3"]; `size` `sm` | `md` [default "md"]
 - **Content and text props:** `searchSectionValue` (string); `label` (string); `searchPlaceholderText` (string); `searchLabel` (string); `clearSearchLabel` (string); `showMoreText` (string); `showLessText` (string); `clearText` (string); `clearAllText` (string); `applyText` (string); `emptyText` (string)
@@ -724,8 +721,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Flex
 
-- **Import:** `import { Flex } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { Flex } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A flexbox box with the axis named: direction, alignment, distribution, wrap and a gap size, each written as a data-dot attribute on the dot-flex box.
 - **Variants and options:** `direction` `row` | `row-reverse` | `column` | `column-reverse` [default "row"]; `align` `start` | `center` | `end` | `stretch` | `baseline` | `last-baseline`; `justify` `start` | `center` | `end` | `between` | `around` | `evenly`; `alignContent` `start` | `center` | `end` | `between` | `around` | `stretch`; `gap` `none` | `2xs` | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` [default "md"]; `wrap` `nowrap` | `wrap` | `wrap-reverse` [default "nowrap"]; `rowGap` `none` | `2xs` | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl`; `columnGap` `none` | `2xs` | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl`; `display` `flex` | `inline-flex` [default "flex"]; `hasBrowserStyle` (boolean)
 - **Content and text props:** `children`
@@ -735,8 +732,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### FlexItem
 
-- **Import:** `import { FlexItem } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { FlexItem } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** One child of a Flex box with its own say in the layout: how much free space it takes, how much it gives up and where it sits across the line.
 - **Variants and options:** `grow` `0` | `1`; `shrink` `0` | `1`; `alignSelf` `start` | `center` | `end` | `stretch` | `baseline` | `last-baseline`; `canShrinkBelowContent` (boolean)
 - **Content and text props:** `children`
@@ -746,8 +743,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Grid
 
-- **Import:** `import { Grid } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { Grid } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A two-dimensional layout box: put children in equal columns, or let them fill as many columns as fit.
 - **Variants and options:** `columns` `1` | `2` | `3` | `4` | `5` | `6` | `12` [default "1"]; `rows` `1` | `2` | `3` | `4` | `5` | `6`; `minItemWidth` `narrow` | `medium` | `wide` | `wider` | `widest`; `gap` `none` | `2xs` | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` [default "md"]; `align` `start` | `center` | `end` | `stretch` | `baseline`; `rowGap` `none` | `2xs` | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl`; `justify` `start` | `center` | `end` | `stretch`; `columnGap` `none` | `2xs` | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl`; `flow` `row` | `column` | `dense` | `row-dense` | `column-dense`; `display` `grid` | `inline-grid` [default "grid"]; `hasBrowserStyle` (boolean)
 - **Content and text props:** `children`
@@ -757,8 +754,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### GridItem
 
-- **Import:** `import { GridItem } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { GridItem } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** One child of a Grid with its own say in the layout: how many columns and rows it spans and how it sits inside its cell.
 - **Variants and options:** `columnSpan` `1` | `2` | `3` | `4` | `5` | `6` | `12` | `full`; `rowSpan` `1` | `2` | `3` | `4` | `5` | `6`; `alignSelf` `start` | `center` | `end` | `stretch` | `baseline`; `justifySelf` `start` | `center` | `end` | `stretch`; `canShrinkBelowContent` (boolean)
 - **Content and text props:** `children`
@@ -768,8 +765,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### HelperText
 
-- **Import:** `import { HelperText } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { HelperText } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A short line of help under a form control.
 - **Variants and options:** `controlId` (string); `size` `caption` | `label-md` | `body-md` [default "caption"]
 - **Content and text props:** `children`
@@ -779,8 +776,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Highlight
 
-- **Import:** `import { Highlight } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: molecule
+- **Import:** `import { Highlight } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A text with the words that match a list of terms drawn as marks, each term with its own Typography look, part name and element.
 - **Variants and options:** none documented as look, layout or form props
 - **Content and text props:** `text` (string)
@@ -790,8 +787,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### HoverCard
 
-- **Import:** `import { HoverCard } from "@zui/view-react"`; ready: `import { HoverCard } from "@zui/components-react"` (recipe `hoverCard`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: molecule
+- **Import:** `import { HoverCard } from "@zui/components-react"` (recipe `hoverCard`)
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A rich preview card shown next to a link or name while the pointer rests on it, built on Popover.
 - **Variants and options:** `size` `sm` | `md` | `lg` [default "md"]; `strategy` `fixed` | `absolute` | `static` [default "fixed"]; `offset` `none` | `xs` | `sm` | `md` | `lg`; `placement` `top` | `top-start` | `top-end` | `bottom` | `bottom-start` | `bottom-end` | `left` | `left-start` | `left-end` | `right` | `right-start` | `right-end` | `start` | `end` [default "bottom"]; `anchorX` (number); `anchorY` (number); `id` (string)
 - **Content and text props:** `children`
@@ -803,8 +800,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Icon
 
-- **Import:** `import { Icon } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { Icon } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A box that sizes and colours one glyph.
 - **Variants and options:** `name` 680 values (list not reproduced here; read it with zui_get); `size` `12` | `14` | `16` | `20` | `24`; `tone` `neutral` | `info` | `success` | `warning` | `danger` | `accent`; `emphasis` `default` | `muted`
 - **Content and text props:** `iconLabel` (string); `children`
@@ -814,8 +811,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### IconButton
 
-- **Import:** `import { IconButton } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { IconButton } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A native button that shows only an icon and always carries an accessible label.
 - **Variants and options:** `variant` `solid` | `soft` | `outline` | `ghost` [default "ghost"]; `size` `xs` | `sm` | `md` | `lg` [default "md"]; `tone` `neutral` | `accent` | `danger` | `success` | `warning` | `info`; `shape` `rounded` | `pill` [default "rounded"]; `type` `button` | `submit` | `reset` [default "button"]; `elementKind` `button` | `link` | `other`
 - **Content and text props:** `loadingLabel` (string); `icon` 680 values (list not reproduced here; read it with zui_get); `children`
@@ -825,8 +822,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Image
 
-- **Import:** `import { Image } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { Image } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A picture in a frame.
 - **Variants and options:** `objectFit` `cover` | `contain` | `fill` | `none` | `scale-down` [default "cover"]; `aspectRatio` (number); `radius` `none` | `chip` | `control` | `card` | `dialog` | `pill`
 - **Content and text props:** `loadingContent`; `errorContent`
@@ -837,8 +834,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### InlineEdit
 
-- **Import:** `import { InlineEdit } from "@zui/view-react"`; ready: `import { InlineEdit } from "@zui/components-react"` (recipe `inlineEdit`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: molecule
+- **Import:** `import { InlineEdit } from "@zui/components-react"` (recipe `inlineEdit`)
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** Text you can click to edit in place: the read view turns into an input with confirm and cancel buttons.
 - **Variants and options:** `id` (string); `size` `sm` | `md` | `lg` [default "md"]
 - **Content and text props:** `placeholder` (string); `confirmLabel` (string); `cancelLabel` (string); `editLabel` (string); `label`; `errorText`; `valueContent`
@@ -850,8 +847,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Input
 
-- **Import:** `import { Input } from "@zui/view-react"`; ready: `import { Input } from "@zui/components-react"` (recipe `input`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: primitive
+- **Import:** `import { Input } from "@zui/components-react"` (recipe `input`)
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A text field: an optional label above a bordered control (the native input with optional start and end content and a clear button), then optional helper text and an error message.
 - **Variants and options:** `size` `sm` | `md` | `lg` [default "md"]; `variant` `outline` | `soft` | `ghost` [default "outline"]; `border` `all` | `block-end` | `start` | `none` [default "all"]; `id` (string); `type` (string)
 - **Content and text props:** `optionalText` (string); `requiredText` (string); `startIcon` 680 values (list not reproduced here; read it with zui_get); `hasSearchIcon` (boolean); `clearLabel` (string); `revealLabel` (string); `label`; `helperText`; `errorText`
@@ -863,8 +860,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### ItemCard
 
-- **Import:** `import { ItemCard } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: molecule
+- **Import:** `import { ItemCard } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A small card for one item of a board or a list, such as a ticket or a business unit: a title, a line of meta values, a status badge and counters.
 - **Variants and options:** `titleLevel` `2` | `3` | `4` | `5` | `6` [default "3"]; `tone` `neutral` | `accent` | `danger` | `success` | `warning` | `info` [default "neutral"]; `variant` `outline` | `soft` [default "outline"]; `padding` `sm` | `md` | `lg` [default "sm"]
 - **Content and text props:** `titleText` (string); `metaItems` (list of string); `statusText` (string); `actionLabel` (string); `href` (string); `actionContent`; `children`
@@ -875,8 +872,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Kanban
 
-- **Import:** `import { Kanban } from "@zui/view-react"`; ready: `import { Kanban } from "@zui/components-react"` (recipe `kanban`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: pattern
+- **Import:** `import { Kanban } from "@zui/components-react"` (recipe `kanban`)
+- **Package / tier:** `@zui/components-react`; tier: pattern
 - **Purpose:** A board of columns, or lanes when vertical, each with a title, a count, an add button and the cards the app draws.
 - **Variants and options:** `orientation` `horizontal` | `vertical` [default "horizontal"]; `columnWidth` `narrow` | `medium` | `wide` [default "medium"]; `density` `compact` | `default` [default "default"]; `id` (string)
 - **Content and text props:** `emptyText` (string); `addLabel` (string); `collapseLabel` (string); `statusLabel` (string); `collapsedValue` (list of string); `draggedValue` (string); `dropTargetValue` (string)
@@ -888,8 +885,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Kbd
 
-- **Import:** `import { Kbd } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { Kbd } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** One keyboard key drawn as a keycap, such as Ctrl, a letter or a symbol.
 - **Variants and options:** `size` `sm` | `md` | `lg` [default "md"]; `variant` `raised` | `flat` | `subtle` [default "raised"]
 - **Content and text props:** `children`
@@ -899,8 +896,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### KbdGroup
 
-- **Import:** `import { KbdGroup } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: molecule
+- **Import:** `import { KbdGroup } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A key combination such as Ctrl + K: one outer kbd that holds one Kbd per key, with optional text between the keys.
 - **Variants and options:** `size` `sm` | `md` | `lg` [default "md"]; `variant` `raised` | `flat` | `subtle` [default "raised"]
 - **Content and text props:** `keys` (string); `separatorText` (string); `children`
@@ -910,8 +907,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Link
 
-- **Import:** `import { Link } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { Link } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A link that takes the reader to another page or place.
 - **Variants and options:** `elementKind` `button` | `link` | `other`; `variant` `accent` | `quiet` [default "accent"]; `underline` `hover` | `always` | `none` [default "hover"]
 - **Content and text props:** `href` (string); `hasExternalIcon` (boolean); `externalLabel` (string); `children`
@@ -921,8 +918,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### ListItem
 
-- **Import:** `import { ListItem } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: molecule
+- **Import:** `import { ListItem } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A list row as a native button, with a text, an optional description and start and end content.
 - **Variants and options:** `tone` `neutral` | `accent` | `danger` | `success` | `warning` | `info`; `elementKind` `button` | `link` | `other`; `isMultiple` (boolean)
 - **Content and text props:** `value` (string); `description` (string); `descriptionContent`; `icon` 680 values (list not reproduced here; read it with zui_get); `endText` (string); `endIcon` 680 values (list not reproduced here; read it with zui_get); `children`
@@ -932,8 +929,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Listbox
 
-- **Import:** `import { Listbox } from "@zui/view-react"`; ready: `import { Listbox } from "@zui/components-react"` (recipe `listbox`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: molecule
+- **Import:** `import { Listbox } from "@zui/components-react"` (recipe `listbox`)
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A list of options in groups, with selected and highlighted marks, an empty message, a loading state and a load more button.
 - **Variants and options:** `isMultiple` (boolean); `orientation` `vertical` | `horizontal` [default "vertical"]
 - **Content and text props:** `expandedValue` (string); `loadMoreText` (string); `emptyText`; `inputValue` (string); `loadingLabel` (string); `statusLabel` (string)
@@ -945,8 +942,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Menu
 
-- **Import:** `import { Menu } from "@zui/view-react"`; ready: `import { Menu } from "@zui/components-react"` (recipe `menu`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: molecule
+- **Import:** `import { Menu } from "@zui/components-react"` (recipe `menu`)
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A popup list of actions in groups, with optional group headings, icons, descriptions, disabled rows and a highlighted row.
 - **Variants and options:** `placement` `top` | `top-start` | `top-end` | `bottom` | `bottom-start` | `bottom-end` | `left` | `left-start` | `left-end` | `right` | `right-start` | `right-end` | `start` | `end` [default "bottom"]; `submenuVariant` `flyout` | `inline` [default "flyout"]; `submenuPlacement` `top` | `top-start` | `top-end` | `bottom` | `bottom-start` | `bottom-end` | `left` | `left-start` | `left-end` | `right` | `right-start` | `right-end` | `start` | `end` [default "end"]; `id` (string); `strategy` `fixed` | `absolute` | `static` [default "fixed"]; `presentation` `auto` | `popover` | `sheet` [default "auto"]; `sheetHandle` `none` | `grabber` [default "grabber"]; `offset` `none` | `xs` | `sm` | `md` | `lg`; `anchorX` (number); `anchorY` (number)
 - **Content and text props:** `sheetTitleText` (string); `sheetCloseLabel` (string); `sheetBackLabel` (string)
@@ -958,8 +955,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Message
 
-- **Import:** `import { Message } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: molecule
+- **Import:** `import { Message } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** One chat message: a bubble with an avatar, the author, the time and a delivery status.
 - **Variants and options:** `align` `start` | `end` [default "start"]; `variant` `soft` | `solid` | `outline` | `ghost` [default "soft"]; `tone` `neutral` | `accent` | `danger` | `success` | `warning` | `info` [default "neutral"]; `size` `sm` | `md` [default "md"]; `status` `sending` | `sent` | `delivered` | `read` | `failed`
 - **Content and text props:** `author` (string); `metaText` (string); `dateTime` (string); `avatarSrc` (string); `avatarName` (string); `statusText` (string); `retryText` (string); `footerContent`; `children`
@@ -970,8 +967,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### MetaList
 
-- **Import:** `import { MetaList } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: molecule
+- **Import:** `import { MetaList } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A short line of meta values such as a ticket number, a team and a date, with a small mark between them.
 - **Variants and options:** `separator` `dot` | `dash` | `slash` [default "dot"]
 - **Content and text props:** `items` (list of string)
@@ -981,8 +978,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Meter
 
-- **Import:** `import { Meter } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { Meter } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A read-only gauge that shows a measured value inside a known range, with optional low, high and best-value zones, bound marks and a blocky segmented look.
 - **Variants and options:** `min` (number); `max` (number); `size` `sm` | `md` | `lg` [default "md"]; `tone` `neutral` | `accent` | `danger` | `success` | `warning` | `info`
 - **Content and text props:** `label` (string); `valueText` (string)
@@ -992,8 +989,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### NotificationCenter
 
-- **Import:** `import { NotificationCenter } from "@zui/view-react"`; ready: `import { NotificationCenter } from "@zui/components-react"` (recipe `notificationCenter`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: pattern
+- **Import:** `import { NotificationCenter } from "@zui/components-react"` (recipe `notificationCenter`)
+- **Package / tier:** `@zui/components-react`; tier: pattern
 - **Purpose:** A bell button with an unread count that opens a panel of recent notifications: a header with the title and a mark-all-read action, an optional filter row, the list, and a view-all link.
 - **Variants and options:** `placement` `bottom-end` | `bottom-start` [default "bottom-end"]; `size` `sm` | `md` [default "md"]; `strategy` `fixed` | `absolute` | `static` [default "fixed"]; `presentation` `auto` | `popover` | `sheet` [default "auto"]; `sheetHandle` `none` | `grabber` [default "grabber"]; `id` (string)
 - **Content and text props:** `readIds` (list of string); `sheetTitleText` (string); `sheetCloseLabel` (string); `sheetBackLabel` (string); `triggerLabel` (string); `titleText` (string); `markAllReadText` (string); `viewAllText` (string); `viewAllHref` (string); `unreadLabel` (string); `loadingLabel` (string); `statusLabel` (string); `emptyText`; `tabsContent`
@@ -1005,8 +1002,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### NumberField
 
-- **Import:** `import { NumberField } from "@zui/view-react"`; ready: `import { NumberField } from "@zui/components-react"` (recipe `numberField`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: molecule
+- **Import:** `import { NumberField } from "@zui/components-react"` (recipe `numberField`)
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A text field for a number with a decrement and an increment button.
 - **Variants and options:** `min` (number); `max` (number); `size` `sm` | `md` | `lg` [default "md"]; `variant` `outline` | `soft` [default "outline"]; `border` `all` | `block-end` | `start` | `none` [default "all"]; `buttonLayout` `sides` | `stacked` [default "sides"]; `id` (string); `name` (string); `autoComplete` (string); `form` (string)
 - **Content and text props:** `clearLabel` (string); `label`; `helperText`; `errorText`; `optionalText` (string); `requiredText` (string); `unitText` (string); `decrementLabel` (string); `incrementLabel` (string); `placeholder` (string); `enterKeyHint` (string)
@@ -1018,8 +1015,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### PageHeader
 
-- **Import:** `import { PageHeader } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: pattern
+- **Import:** `import { PageHeader } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: pattern
 - **Purpose:** The top of a page: an optional breadcrumb, a back button, the title, status badges, a description, actions and a tabs row.
 - **Variants and options:** `headingLevel` `1` | `2` | `3` | `4` | `5` | `6` [default "1"]; `isSticky` (boolean); `size` `sm` | `md` [default "md"]
 - **Content and text props:** `children`; `description` (string); `descriptionContent`; `breadcrumbContent`; `metaContent`; `actionsContent`; `tabsContent`; `backLabel` (string)
@@ -1030,8 +1027,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Pagination
 
-- **Import:** `import { Pagination } from "@zui/view-react"`; ready: `import { Pagination } from "@zui/components-react"` (recipe `pagination`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: molecule
+- **Import:** `import { Pagination } from "@zui/components-react"` (recipe `pagination`)
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A bar to move between pages of records: a count text, an optional page size select and previous and next arrows with the page text between them.
 - **Variants and options:** `recordSelectId` (string)
 - **Content and text props:** `countText`; `recordSelectPlaceholder` (string); `recordSearchLabel` (string); `recordSearchPlaceholder` (string); `recordEmptyText`; `recordClearLabel` (string); `recordClearAllText` (string); `pageSizeOptions` (list of number); `previousArrowLabel` (string); `nextArrowLabel` (string); `pageText`; `recordLabel` (string)
@@ -1043,8 +1040,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Panel
 
-- **Import:** `import { Panel } from "@zui/view-react"`; ready: `import { Panel } from "@zui/components-react"` (recipe `dialog`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: organism
+- **Import:** `import { Panel } from "@zui/components-react"` (recipe `dialog`)
+- **Package / tier:** `@zui/components-react`; tier: organism
 - **Purpose:** A panel that opens over the page from any edge, any corner or the center, with an optional scrim, header, body and footer.
 - **Variants and options:** `side` `start` | `end` | `block-start` | `block-end` | `center` [default "end"]; `align` `start` | `end`; `width` `sm` | `md` | `lg` | `auto` [default "md"]; `height` `short` | `medium` | `tall`; `isPeek` (boolean); `isContained` (boolean); `canDismiss` (boolean) [default true]; `padding` `none` | `sm` | `md` | `lg` [default "md"]; `collapsedHeight` `short` | `medium` | `tall`
 - **Content and text props:** `titleText` (string); `descriptionText` (string); `headerContent`; `footerContent`; `closeLabel` (string); `collapseLabel` (string); `maximizeLabel` (string); `children`
@@ -1056,8 +1053,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Popover
 
-- **Import:** `import { Popover } from "@zui/view-react"`; ready: `import { Popover } from "@zui/components-react"` (recipe `popover`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: molecule
+- **Import:** `import { Popover } from "@zui/components-react"` (recipe `popover`)
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A bordered, elevated surface drawn in place.
 - **Variants and options:** `padding` `none` | `sm` | `md` | `lg` [default "none"]; `width` `auto` | `trigger` | `sm` | `md` | `lg` [default "auto"]; `size` `sm` | `md` | `lg`; `maxWidth` `auto` | `sm` | `md` | `lg`; `tone` `neutral` | `accent` | `danger` | `success` | `warning` | `info` | `inverse`; `strategy` `fixed` | `absolute` | `static` [default "fixed"]; `offset` `none` | `xs` | `sm` | `md` | `lg`; `placement` `top` | `top-start` | `top-end` | `bottom` | `bottom-start` | `bottom-end` | `left` | `left-start` | `left-end` | `right` | `right-start` | `right-end` | `start` | `end`; `anchorX` (number); `anchorY` (number); `presentation` `auto` | `popover` | `sheet` [default "auto"]; `sheetHandle` `none` | `grabber` [default "grabber"]
 - **Content and text props:** `sheetTitleText` (string); `sheetCloseLabel` (string); `sheetBackLabel` (string); `children`
@@ -1069,8 +1066,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Pressable
 
-- **Import:** `import { Pressable } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { Pressable } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A bare button that only does behaviour: reset, focus ring, press feedback and disabled.
 - **Variants and options:** `type` `button` | `submit` | `reset` [default "button"]; `elementKind` `button` | `link` | `other`
 - **Content and text props:** `children`
@@ -1081,8 +1078,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### ProfileCard
 
-- **Import:** `import { ProfileCard } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: molecule
+- **Import:** `import { ProfileCard } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A card that sums up a person or record: picture, name, role, status, a few facts and actions.
 - **Variants and options:** `name` (string); `nameLevel` `h2` | `h3` | `h4` | `h5` | `h6` [default "h3"]; `presence` `online` | `away` | `busy` | `offline`; `size` `sm` | `md` | `lg` [default "md"]; `variant` `outline` | `ghost` [default "outline"]; `id` (string)
 - **Content and text props:** `title` (string); `subtitle` (string); `src` (string); `avatarFallbackText` (string); `presenceLabel` (string); `statusText` (string); `statusContent`; `actionContent`; `children`
@@ -1092,8 +1089,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Progress
 
-- **Import:** `import { Progress } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { Progress } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A bar that shows how far a task has got, such as an upload, an import or a setup, or that work is going on when the amount is unknown.
 - **Variants and options:** `max` (number); `size` `sm` | `md` | `lg` [default "md"]; `tone` `neutral` | `accent` | `danger` | `success` | `warning` | `info` [default "accent"]
 - **Content and text props:** `label` (string)
@@ -1103,8 +1100,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Radio
 
-- **Import:** `import { Radio } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { Radio } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A labelled radio on a visually hidden native radio, with a round control that shows an inner dot, optional helper text and an optional error message.
 - **Variants and options:** `size` `sm` | `md` | `lg` [default "md"]; `variant` `ghost` | `outline` [default "ghost"]; `requiredMark` `show` | `hide` [default "show"]; `id` (string)
 - **Content and text props:** `optionalText` (string); `requiredText` (string); `label`; `helperText`; `errorText`
@@ -1115,8 +1112,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### RadioGroup
 
-- **Import:** `import { RadioGroup } from "@zui/view-react"`; ready: `import { RadioGroup } from "@zui/components-react"` (recipe `radioGroup`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: molecule
+- **Import:** `import { RadioGroup } from "@zui/components-react"` (recipe `radioGroup`)
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A labelled group of radios, drawn from a list of items.
 - **Variants and options:** `orientation` `vertical` | `horizontal` [default "vertical"]; `size` `sm` | `md` | `lg` [default "md"]; `variant` `ghost` | `outline` [default "ghost"]; `layout` `stack` | `grid` [default "stack"]; `columns` `1` | `2` | `3` | `4` | `5` | `6` | `12`; `minItemWidth` `narrow` | `medium` | `wide` | `wider` | `widest`; `name` (string); `id` (string)
 - **Content and text props:** `requiredText` (string); `optionalText` (string); `label`; `helperText`; `errorText`; `children`
@@ -1128,8 +1125,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Rating
 
-- **Import:** `import { Rating } from "@zui/view-react"`; ready: `import { Rating } from "@zui/components-react"` (recipe `rating`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: primitive
+- **Import:** `import { Rating } from "@zui/components-react"` (recipe `rating`)
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A star rating: pick a value out of max, with optional half steps, or show a rating read-only.
 - **Variants and options:** `max` (number) [default 5]; `canPickHalf` (boolean); `size` `sm` | `md` | `lg` [default "md"]; `tone` `warning` | `accent` | `neutral` [default "warning"]; `name` (string); `id` (string)
 - **Content and text props:** `icon` 680 values (list not reproduced here; read it with zui_get) [default "star"]; `filledIcon` 680 values (list not reproduced here; read it with zui_get) [default "star-filled"]; `itemText` (string); `valueText` (string)
@@ -1141,8 +1138,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### RecordItem
 
-- **Import:** `import { RecordItem } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: molecule
+- **Import:** `import { RecordItem } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** One row of a feed of records, such as a conversation or a notification: a title button, optional avatar, meta text, preview, status badge and trailing action buttons.
 - **Variants and options:** `tone` `neutral` | `accent` | `danger` | `success` | `warning` | `info` [default "neutral"]; `density` `classic` | `compact` [default "classic"]; `variant` `ghost` | `outline` | `soft` [default "ghost"]; `size` `sm` | `md` [default "md"]; `elementKind` `button` | `link` | `other`; `pressArea` `title` | `row` [default "title"]; `id` (string)
 - **Content and text props:** `description` (string); `descriptionContent`; `metaText` (string); `statusText` (string); `avatarName` (string); `avatarSrc` (string); `mediaIcon` 680 values (list not reproduced here; read it with zui_get); `thumbnailSrc` (string); `unreadLabel` (string); `value` (string); `children`
@@ -1153,8 +1150,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### RecordList
 
-- **Import:** `import { RecordList } from "@zui/view-react"`; ready: `import { RecordList } from "@zui/components-react"` (recipe `recordList`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: organism
+- **Import:** `import { RecordList } from "@zui/components-react"` (recipe `recordList`)
+- **Package / tier:** `@zui/components-react`; tier: organism
 - **Purpose:** A feed of records, such as a conversation list or a notification panel: RecordItem rows in groups, with an empty message, a loading state and a load more button.
 - **Variants and options:** `density` `classic` | `compact` [default "classic"]; `pressArea` `title` | `row` [default "title"]; `variant` `ghost` | `outline` | `soft` [default "ghost"]; `size` `sm` | `md` [default "md"]; `hasDividers` (boolean); `id` (string)
 - **Content and text props:** `unreadLabel` (string); `emptyText`; `loadingLabel` (string); `loadMoreText` (string); `children`
@@ -1166,8 +1163,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Repeater
 
-- **Import:** `import { Repeater } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: pattern
+- **Import:** `import { Repeater } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: pattern
 - **Purpose:** Rows of fields for line items, under column headers, with add and remove buttons, row errors and a footer for totals.
 - **Variants and options:** `layout` `table` | `stack` [default "table"]; `size` `sm` | `md` | `lg` [default "md"]; `id` (string)
 - **Content and text props:** `numberText` (string); `addText` (string); `removeText` (string); `emptyText` (string); `requiredText` (string); `label`; `errorText`; `footerContent`
@@ -1178,8 +1175,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### ScrollArea
 
-- **Import:** `import { ScrollArea } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { ScrollArea } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A sized box whose content scrolls, with a keyboard-reachable named scrolling region and styled scrollbars.
 - **Variants and options:** `orientation` `vertical` | `horizontal` | `both` [default "vertical"]; `scrollbarVisibility` `auto` | `always` | `hover` | `scroll` [default "auto"]; `scrollbarSize` `thin` | `regular` | `thick` [default "regular"]; `edge` `line` | `none` [default "line"]; `maxBlockSize` `list` | `none` [default "list"]
 - **Content and text props:** `label` (string); `children`
@@ -1190,8 +1187,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Segment
 
-- **Import:** `import { Segment } from "@zui/view-react"`; ready: `import { Segment } from "@zui/components-react"` (recipe `toggleGroup`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: molecule
+- **Import:** `import { Segment } from "@zui/components-react"` (recipe `toggleGroup`)
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A row of cells where the app shows which are picked: a radio row (one pick) or a row of toggle buttons (many picks).
 - **Variants and options:** `isAttached` (boolean); `selectionMode` `single` | `multiple` [default "single"]; `orientation` `horizontal` | `vertical` [default "horizontal"]; `width` `auto` | `full` [default "auto"]; `variant` `outline` | `soft` | `ghost` | `solid` [default "outline"]; `tone` `neutral` | `accent` | `danger` | `success` | `warning` | `info`; `size` `sm` | `md` | `lg` [default "md"]
 - **Content and text props:** `children`
@@ -1203,8 +1200,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Select
 
-- **Import:** `import { Select } from "@zui/view-react"`; ready: `import { Select } from "@zui/components-react"` (recipe `select`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: organism
+- **Import:** `import { Select } from "@zui/components-react"` (recipe `select`)
+- **Package / tier:** `@zui/components-react`; tier: organism
 - **Purpose:** A drop-down to pick one or many options, with optional search, clear button, label, helper and error text.
 - **Variants and options:** `id` (string); `placement` `top` | `top-start` | `top-end` | `bottom` | `bottom-start` | `bottom-end` | `left` | `left-start` | `left-end` | `right` | `right-start` | `right-end` | `start` | `end` [default "bottom"]; `isMultiple` (boolean); `size` `sm` | `md` | `lg` [default "md"]; `variant` `outline` | `soft` | `ghost` [default "outline"]; `shape` `rounded` | `pill` [default "rounded"]; `border` `all` | `block-end` | `start` | `none` [default "all"]; `tone` `neutral` | `accent` | `danger` | `success` | `warning` | `info`; `name` (string); `form` (string); `anchorX` (number); `anchorY` (number); `strategy` `fixed` | `absolute` | `static` [default "fixed"]; `presentation` `auto` | `popover` | `sheet` [default "auto"]; `sheetHandle` `none` | `grabber` [default "grabber"]; `offset` `none` | `xs` | `sm` | `md` | `lg`
 - **Content and text props:** `loadMoreText` (string); `placeholder` (string); `searchPlaceholder` (string); `searchLabel` (string); `searchIcon` 680 values (list not reproduced here; read it with zui_get); `clearSearchLabel` (string); `optionalText` (string); `requiredText` (string); `emptyText`; `loadingLabel` (string); `statusLabel` (string); `clearLabel` (string); `removeLabel` (string); `clearAllText` (string); `headerContent`; `footerContent`; `label`; `helperText`; `errorText`; `sheetTitleText` (string); `sheetCloseLabel` (string); `sheetBackLabel` (string)
@@ -1216,8 +1213,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### SideNav
 
-- **Import:** `import { SideNav } from "@zui/view-react"`; ready: `import { SideNav } from "@zui/components-react"` (recipe `sideNav`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: organism
+- **Import:** `import { SideNav } from "@zui/components-react"` (recipe `sideNav`)
+- **Package / tier:** `@zui/components-react`; tier: organism
 - **Purpose:** Sidebar navigation: sections of links with icons and counts, nested rows, the current page, and a collapsed icon rail.
 - **Variants and options:** `size` `sm` | `md` [default "md"]; `id` (string)
 - **Content and text props:** `label` (string); `headerContent`; `footerContent`
@@ -1229,8 +1226,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Skeleton
 
-- **Import:** `import { Skeleton } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { Skeleton } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A grey placeholder shown while content loads.
 - **Variants and options:** `shape` `text` | `rect` | `circle` [default "text"]; `animation` `pulse` | `wave` | `none` [default "pulse"]
 - **Content and text props:** `children`
@@ -1240,8 +1237,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Slider
 
-- **Import:** `import { Slider } from "@zui/view-react"`; ready: `import { Slider } from "@zui/components-react"` (recipe `slider`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: molecule
+- **Import:** `import { Slider } from "@zui/components-react"` (recipe `slider`)
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** Picks a number, or a range of numbers, by moving a thumb along a track.
 - **Variants and options:** `min` (number); `max` (number); `step` (number) [default 1]; `dir` `ltr` | `rtl`; `orientation` `horizontal` | `vertical` [default "horizontal"]; `size` `sm` | `md` | `lg` [default "md"]; `tone` `neutral` | `accent` | `danger` | `success` | `warning` | `info`; `id` (string)
 - **Content and text props:** `thumbLabels` (list of string); `valueTexts` (list of string); `label` (string); `valueText` (string); `helperText`; `errorText`
@@ -1253,8 +1250,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Spinner
 
-- **Import:** `import { Spinner } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { Spinner } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A turning ring: something is loading, time unknown.
 - **Variants and options:** `size` `xs` | `sm` | `md` | `lg` [default "md"]
 - **States:** Not documented
@@ -1263,8 +1260,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### SplitButton
 
-- **Import:** `import { SplitButton } from "@zui/view-react"`; ready: `import { SplitButton } from "@zui/components-react"` (recipe `splitButton`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: organism
+- **Import:** `import { SplitButton } from "@zui/components-react"` (recipe `splitButton`)
+- **Package / tier:** `@zui/components-react`; tier: organism
 - **Purpose:** One main action button joined to a small chevron button that opens a menu of related actions.
 - **Variants and options:** `variant` `solid` | `outline` [default "outline"]; `size` `xs` | `sm` | `md` | `lg` [default "md"]; `tone` `neutral` | `accent` | `danger` | `success` | `warning` | `info`; `shape` `rounded` | `pill` [default "rounded"]; `width` `auto` | `full` [default "auto"]; `strategy` `fixed` | `absolute` | `static` [default "fixed"]; `presentation` `auto` | `popover` | `sheet` [default "auto"]; `sheetHandle` `none` | `grabber` [default "grabber"]; `offset` `none` | `xs` | `sm` | `md` | `lg`; `id` (string)
 - **Content and text props:** `sheetTitleText` (string); `sheetCloseLabel` (string); `sheetBackLabel` (string); `menuLabel` (string); `children`
@@ -1276,8 +1273,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Splitter
 
-- **Import:** `import { Splitter } from "@zui/view-react"`; ready: `import { Splitter } from "@zui/components-react"` (recipe `splitter`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: molecule
+- **Import:** `import { Splitter } from "@zui/components-react"` (recipe `splitter`)
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** Lays out two or more panes side by side or stacked, with a draggable handle between each pair.
 - **Variants and options:** `orientation` `horizontal` | `vertical` [default "horizontal"]; `size` `sm` | `md` | `lg` [default "md"]; `id` (string)
 - **Content and text props:** `sizes` (list of number); `handleLabel` (string)
@@ -1289,8 +1286,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Stat
 
-- **Import:** `import { Stat } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: molecule
+- **Import:** `import { Stat } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** One statistic: a label, its value, the change since the last period with a trend arrow, and small helper text.
 - **Variants and options:** `id` (string); `trend` `up` | `down` | `flat`; `tone` `neutral` | `accent` | `danger` | `success` | `warning` | `info` [default "neutral"]; `size` `sm` | `md` | `lg` [default "md"]
 - **Content and text props:** `label` (string); `labelContent`; `valueText` (string); `valueContent`; `deltaText` (string); `deltaContent`; `trendLabel` (string); `helperText`
@@ -1300,8 +1297,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Stepper
 
-- **Import:** `import { Stepper } from "@zui/view-react"`; ready: `import { Stepper } from "@zui/components-react"` (recipe `stepper`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: molecule
+- **Import:** `import { Stepper } from "@zui/components-react"` (recipe `stepper`)
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** An ordered list of steps with a status, to show where the user is in a flow, like the stops on a bus route.
 - **Variants and options:** `orientation` `horizontal` | `vertical` [default "horizontal"]; `size` `sm` | `md` | `lg` [default "md"]
 - **Content and text props:** `completeLabel` (string); `errorLabel` (string)
@@ -1313,8 +1310,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Surface
 
-- **Import:** `import { Surface } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { Surface } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A bounded box with a border, rounded corners, a background and an optional shadow.
 - **Variants and options:** `border` `none` | `transparent` | `default` | `subtle` | `region` | `control` | `seam` | `floating` [default "default"]; `radius` `none` | `chip` | `control` | `card` | `dialog` | `pill` [default "card"]; `background` `none` | `surface` | `subtle` | `hover-soft` [default "surface"]; `shadow` `xs` | `sm` | `md` | `lg` | `xl`; `padding` `none` | `2xs` | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` | `4xl`
 - **Content and text props:** `children`
@@ -1324,8 +1321,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Switch
 
-- **Import:** `import { Switch } from "@zui/view-react"`; ready: `import { Switch } from "@zui/components-react"` (recipe `toggle`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: primitive
+- **Import:** `import { Switch } from "@zui/components-react"` (recipe `toggle`)
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A labelled on/off switch on a visually hidden native checkbox, with a control (the track), a thumb, optional helper text and an optional error message.
 - **Variants and options:** `size` `sm` | `md` | `lg` [default "md"]; `id` (string)
 - **Content and text props:** `optionalText` (string); `requiredText` (string); `label`; `helperText`; `errorText`
@@ -1337,8 +1334,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Table
 
-- **Import:** `import { Table } from "@zui/view-react"`; ready: `import { Table } from "@zui/components-react"` (recipe `table`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: organism
+- **Import:** `import { Table } from "@zui/components-react"` (recipe `table`)
+- **Package / tier:** `@zui/components-react`; tier: organism
 - **Purpose:** A native data table drawn only from props: columns, rows (plain or rich cells), sort, widths, pins, hidden columns, groups, row action buttons (in a column or in a bar on row hover), row selection, empty and loading states, a page bar (the default way to reach more rows) or a load more button, and the column menu.
 - **Variants and options:** `id` (string); `isStriped` (boolean); `hasStickyHeader` (boolean); `overflow` `truncate` | `wrap` [default "truncate"]; `resizingColumnId` (string); `paging` `pages` | `load-more` [default "pages"]; `rowActionsPlacement` `column` | `hover` [default "hover"]; `selectionMode` `none` | `single` | `multiple` [default "none"]; `presentation` `auto` | `popover` | `sheet` [default "auto"]; `strategy` `fixed` | `absolute` | `static` [default "fixed"]; `sheetHandle` `none` | `grabber` [default "grabber"]
 - **Content and text props:** `label`; `pinnedColumnIds` (list of string); `hiddenColumnIds` (list of string); `pageSizeOptions` (list of number); `countText`; `pageText`; `pageSizeText` (string); `prevPageLabel` (string); `nextPageLabel` (string); `paginationLabel` (string); `loadMoreText` (string); `emptyText`; `emptyIcon` 680 values (list not reproduced here; read it with zui_get); `emptyDescriptionText` (string); `emptyActionContent`; `loadingLabel` (string); `columnMenuLabel` (string); `rowActionsLabel` (string); `selectAllLabel` (string); `selectRowLabel` (string); `expandRowLabel` (string); `rowMenuLabel` (string); `sheetTitleText` (string); `sheetCloseLabel` (string); `sortAscendingText` (string); `sortDescendingText` (string); `clearSortText` (string); `pinColumnText` (string); `unpinColumnText` (string); `filterByText` (string)
@@ -1350,8 +1347,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Tabs
 
-- **Import:** `import { Tabs } from "@zui/view-react"`; ready: `import { Tabs } from "@zui/components-react"` (recipe `tabs`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: molecule
+- **Import:** `import { Tabs } from "@zui/components-react"` (recipe `tabs`)
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A row of tabs that shows one panel at a time.
 - **Variants and options:** `variant` `underline` | `pill` | `outline` [default "pill"]; `size` `sm` | `md` [default "md"]; `orientation` `horizontal` | `vertical` [default "horizontal"]; `width` `auto` | `full` [default "auto"]; `overflowMode` `scroll` | `menu` [default "scroll"]; `id` (string)
 - **Content and text props:** `overflowLabel` (string); `prevLabel` (string); `nextLabel` (string); `children`
@@ -1363,8 +1360,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### TagInput
 
-- **Import:** `import { TagInput } from "@zui/view-react"`; ready: `import { TagInput } from "@zui/components-react"` (recipe `tagInput`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: molecule
+- **Import:** `import { TagInput } from "@zui/components-react"` (recipe `tagInput`)
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A field of removable chips and a text input, for a list of short values such as recipients or labels.
 - **Variants and options:** `id` (string); `size` `sm` | `md` | `lg` [default "md"]; `variant` `outline` | `soft` | `ghost` [default "outline"]; `shape` `rounded` | `pill` [default "rounded"]; `border` `all` | `block-end` | `start` | `none` [default "all"]
 - **Content and text props:** `editingValue` (string); `draggedValue` (string); `label`; `helperText`; `errorText`; `placeholder` (string); `removeLabel` (string); `clearLabel` (string); `optionalText` (string); `requiredText` (string)
@@ -1376,8 +1373,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Textarea
 
-- **Import:** `import { Textarea } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { Textarea } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A multi-line text field: an optional label above a bordered text area, then an optional character count, helper text and an error message.
 - **Variants and options:** `size` `sm` | `md` | `lg` [default "md"]; `variant` `outline` | `soft` | `ghost` [default "outline"]; `border` `all` | `block-end` | `start` | `none` [default "all"]; `resize` `none` | `vertical` | `horizontal` | `both` [default "vertical"]; `maxLength` (number); `id` (string)
 - **Content and text props:** `requiredText` (string); `optionalText` (string); `label`; `helperText`; `errorText`
@@ -1388,8 +1385,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### TimeField
 
-- **Import:** `import { TimeField } from "@zui/view-react"`; ready: `import { TimeField } from "@zui/components-react"` (recipe `timeField`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: molecule
+- **Import:** `import { TimeField } from "@zui/components-react"` (recipe `timeField`)
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A field for a time of day with a list of times that opens under it.
 - **Variants and options:** `step` (number) [default 30]; `min` (string); `max` (string); `placement` `top` | `top-start` | `top-end` | `bottom` | `bottom-start` | `bottom-end` | `left` | `left-start` | `left-end` | `right` | `right-start` | `right-end` | `start` | `end` [default "bottom-start"]; `size` `sm` | `md` | `lg` [default "md"]; `variant` `outline` | `soft` [default "outline"]; `id` (string); `name` (string); `offset` `none` | `xs` | `sm` | `md` | `lg`; `strategy` `fixed` | `absolute` | `static` [default "fixed"]; `presentation` `auto` | `popover` | `sheet` [default "auto"]; `sheetHandle` `none` | `grabber` [default "grabber"]; `anchorY` (number); `anchorX` (number)
 - **Content and text props:** `clearLabel` (string); `placeholder` (string); `label`; `helperText`; `errorText`; `sheetTitleText` (string); `sheetCloseLabel` (string); `sheetBackLabel` (string)
@@ -1401,8 +1398,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Timeline
 
-- **Import:** `import { Timeline } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: molecule
+- **Import:** `import { Timeline } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A vertical or horizontal list of dated events with a mark and a line, for activity history, order tracking and release notes.
 - **Variants and options:** `orientation` `vertical` | `horizontal` [default "vertical"]; `align` `start` | `alternate` [default "start"]; `indicator` `dot` | `icon` | `number` | `avatar` [default "dot"]; `datePosition` `start` | `block-start` | `block-end` [default "block-start"]; `size` `sm` | `md` | `lg` [default "md"]; `id` (string)
 - **Content and text props:** `completeLabel` (string); `errorLabel` (string); `currentLabel` (string); `expandLabel` (string)
@@ -1413,8 +1410,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Toast
 
-- **Import:** `import { Toast } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: molecule
+- **Import:** `import { Toast } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A short message card that tells the user what just happened, for example a saved file or a failed upload.
 - **Variants and options:** `tone` `info` | `success` | `warning` | `danger` | `neutral` | `accent` [default "info"]; `stackIndex` (number)
 - **Content and text props:** `title` (string); `description` (string); `closeLabel` (string); `actionLabel` (string)
@@ -1425,8 +1422,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### ToastRegion
 
-- **Import:** `import { ToastRegion } from "@zui/view-react"`; ready: `import { ToastRegion } from "@zui/components-react"` (recipe `toast`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: molecule
+- **Import:** `import { ToastRegion } from "@zui/components-react"` (recipe `toast`)
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** The fixed area at a screen corner or edge that holds the toasts.
 - **Variants and options:** `placement` `top-start` | `top` | `top-end` | `bottom-start` | `bottom` | `bottom-end` [default "top-end"]; `padding` `none` | `sm` | `md` | `lg`; `maxVisible` (number)
 - **Content and text props:** `politeMessage` (string); `assertiveMessage` (string); `children`
@@ -1438,8 +1435,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### ToggleButton
 
-- **Import:** `import { ToggleButton } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { ToggleButton } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A button that is on or off.
 - **Variants and options:** `variant` `solid` | `soft` | `outline` | `ghost` [default "outline"]; `size` `xs` | `sm` | `md` | `lg` [default "md"]; `tone` `neutral` | `accent` | `danger` | `success` | `warning` | `info`; `shape` `rounded` | `pill` [default "rounded"]; `width` `auto` | `full` [default "auto"]; `loadingPlacement` `start` | `end` | `overlay` [default "overlay"]; `type` `button` | `submit` | `reset` [default "button"]
 - **Content and text props:** `loadingLabel` (string); `children`
@@ -1450,8 +1447,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### ToggleButtonGroup
 
-- **Import:** `import { ToggleButtonGroup } from "@zui/view-react"`; ready: `import { ToggleButtonGroup } from "@zui/components-react"` (recipe `toggleGroup`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: molecule
+- **Import:** `import { ToggleButtonGroup } from "@zui/components-react"` (recipe `toggleGroup`)
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A row or column of separate toggle buttons with a gap between them, where the app shows which are on.
 - **Variants and options:** `selectionMode` `single` | `multiple` [default "single"]; `orientation` `horizontal` | `vertical` [default "horizontal"]; `gap` `xs` | `sm` | `md` [default "xs"]; `width` `auto` | `full` [default "auto"]; `size` `sm` | `md` | `lg` [default "md"]; `variant` `outline` | `soft` | `ghost` | `solid` [default "outline"]; `tone` `neutral` | `accent` | `danger` | `success` | `warning` | `info`
 - **Content and text props:** `children`
@@ -1463,8 +1460,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Toolbar
 
-- **Import:** `import { Toolbar } from "@zui/view-react"`; ready: `import { Toolbar } from "@zui/components-react"` (recipe `toolbar`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: molecule
+- **Import:** `import { Toolbar } from "@zui/components-react"` (recipe `toolbar`)
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A row of actions and toggles grouped under one tab stop, with dividers between groups, start and end content, and a menu for the items that do not fit.
 - **Variants and options:** `orientation` `horizontal` | `vertical` [default "horizontal"]; `size` `sm` | `md` | `lg` [default "md"]; `variant` `ghost` | `soft` | `outline` | `solid` [default "ghost"]; `tone` `neutral` | `accent` | `danger` | `success` | `warning` | `info`; `id` (string)
 - **Content and text props:** `overflowLabel` (string)
@@ -1476,8 +1473,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Tooltip
 
-- **Import:** `import { Tooltip } from "@zui/view-react"`; ready: `import { Tooltip } from "@zui/components-react"` (recipe `tooltip`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: molecule
+- **Import:** `import { Tooltip } from "@zui/components-react"` (recipe `tooltip`)
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A short hint panel drawn in place, built on Popover.
 - **Variants and options:** `size` `sm` | `md` | `lg` [default "sm"]; `maxWidth` `auto` | `sm` | `md` | `lg` [default "md"]; `tone` `neutral` | `accent` | `danger` | `success` | `warning` | `info` | `inverse` [default "inverse"]; `strategy` `fixed` | `absolute` | `static` [default "fixed"]; `offset` `none` | `xs` | `sm` | `md` | `lg`; `placement` `top` | `top-start` | `top-end` | `bottom` | `bottom-start` | `bottom-end` | `left` | `left-start` | `left-end` | `right` | `right-start` | `right-end` | `start` | `end` [default "top"]; `anchorX` (number); `anchorY` (number); `id` (string)
 - **Content and text props:** `children`
@@ -1488,8 +1485,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Tree
 
-- **Import:** `import { Tree } from "@zui/view-react"`; ready: `import { Tree } from "@zui/components-react"` (recipe `tree`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: organism
+- **Import:** `import { Tree } from "@zui/components-react"` (recipe `tree`)
+- **Package / tier:** `@zui/components-react`; tier: organism
 - **Purpose:** A list of items in a hierarchy that open and close, with optional single or multiple selection.
 - **Variants and options:** `selectionMode` `none` | `single` | `multiple` [default "none"]; `size` `sm` | `md` | `lg` [default "md"]; `id` (string)
 - **Content and text props:** `label` (string)
@@ -1501,8 +1498,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Typography
 
-- **Import:** `import { Typography } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { Typography } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** A run of text with its size, weight, colour, alignment and clipping named as props.
 - **Variants and options:** `size` `caption` | `label-md` | `body-md` | `body-lg` | `heading-h5` | `heading-h4` | `heading-h3` | `heading-h2` | `heading-h1` | `inherit` [default "body-md"]; `weight` `regular` | `medium` | `semibold` | `bold` | `inherit` [default "regular"]; `emphasis` `strong` | `default` | `secondary` | `muted` | `disabled` | `inverse` | `inherit`; `tone` `neutral` | `accent` | `danger` | `success` | `warning` | `info`; `align` `start` | `center` | `end`; `lineClamp` `1` | `2` | `3` | `4` | `5` | `6`; `overflow` `wrap` | `nowrap` | `truncate`; `textTransform` `none` | `uppercase`; `family` `sans` | `mono`; `fontStyle` `normal` | `italic`; `decoration` `none` | `strikethrough`; `isInvalid` (boolean); `htmlFor` (string)
 - **Content and text props:** `children`
@@ -1512,8 +1509,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### UploadField
 
-- **Import:** `import { UploadField } from "@zui/view-react"`; ready: `import { UploadField } from "@zui/components-react"` (recipe `uploadField`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: molecule
+- **Import:** `import { UploadField } from "@zui/components-react"` (recipe `uploadField`)
+- **Package / tier:** `@zui/components-react`; tier: molecule
 - **Purpose:** A field for choosing files: a drop area with a browse button and the list of chosen files.
 - **Variants and options:** `id` (string); `size` `sm` | `md` | `lg` [default "md"]; `fileVariant` `tile` | `card` [default "card"]; `variant` `outline` | `soft` [default "outline"]; `shape` `rounded` | `pill` [default "rounded"]; `border` `all` | `block-end` | `start` | `none` [default "all"]
 - **Content and text props:** `children`; `label`; `helperText`; `errorText`; `triggerLabel` (string); `removeLabel` (string); `progressLabel` (string); `optionalText` (string); `requiredText` (string)
@@ -1525,8 +1522,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### ViewSwitcher
 
-- **Import:** `import { ViewSwitcher } from "@zui/view-react"`; ready: `import { ViewSwitcher } from "@zui/components-react"` (recipe `viewSwitcher`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: pattern
+- **Import:** `import { ViewSwitcher } from "@zui/components-react"` (recipe `viewSwitcher`)
+- **Package / tier:** `@zui/components-react`; tier: pattern
 - **Purpose:** A row of toggle buttons that picks how a collection is shown, for example as a list, a board or a grid.
 - **Variants and options:** `size` `sm` | `md` [default "md"]
 - **States:** props `value` (string); `isIconOnly` (boolean); `highlightedValue` (string); flags written: `data-dot-empty`, `data-dot-disabled`, `data-dot-selected`
@@ -1537,8 +1534,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### VisuallyHidden
 
-- **Import:** `import { VisuallyHidden } from "@zui/view-react"`
-- **Package / tier:** `@zui/view-react`; tier: primitive
+- **Import:** `import { VisuallyHidden } from "@zui/components-react"`
+- **Package / tier:** `@zui/components-react`; tier: primitive
 - **Purpose:** Text that is not seen but is still read by a screen reader.
 - **Variants and options:** none documented as look, layout or form props
 - **Content and text props:** `children`
@@ -1548,8 +1545,8 @@ Source for every entry: `zui_get` with `detail: "full"`, framework `react`. The 
 
 ### Wizard
 
-- **Import:** `import { Wizard } from "@zui/view-react"`; ready: `import { Wizard } from "@zui/components-react"` (recipe `wizard`)
-- **Package / tier:** `@zui/view-react` and `@zui/components-react`; tier: pattern
+- **Import:** `import { Wizard } from "@zui/components-react"` (recipe `wizard`)
+- **Package / tier:** `@zui/components-react`; tier: pattern
 - **Purpose:** A flow of steps: a stepper that shows where the user is, the current step content, and a footer with Back and Next, or Finish on the last step.
 - **Variants and options:** `layout` `horizontal` | `vertical` [default "horizontal"]; `size` `sm` | `md` [default "md"]
 - **Content and text props:** `currentValue` (string); `backText` (string); `nextText` (string); `finishText` (string); `submittingLabel` (string); `completeLabel` (string); `errorLabel` (string); `children`
@@ -1599,7 +1596,7 @@ The server lists token names only; values are not served (`zui_theme`). It repor
 `--dot-motion-enter-duration` `--dot-motion-enter-easing` `--dot-motion-exit-duration` `--dot-motion-exit-easing` `--dot-motion-expand-duration` `--dot-motion-expand-easing` `--dot-motion-expressive-duration` `--dot-motion-expressive-easing` `--dot-motion-expressive-spring` `--dot-motion-hover-duration` `--dot-motion-hover-easing` `--dot-motion-loop-ambient-duration` `--dot-motion-loop-ambient-easing` `--dot-motion-loop-pulse-duration` `--dot-motion-loop-pulse-easing` `--dot-motion-loop-spin-duration` `--dot-motion-loop-spin-easing` `--dot-motion-page-duration` `--dot-motion-page-easing` `--dot-motion-press-duration` `--dot-motion-press-easing` `--dot-motion-stagger`. Base: `--dot-base-duration-100` `--dot-base-duration-1000` `--dot-base-duration-150` `--dot-base-duration-200` `--dot-base-duration-2000` `--dot-base-duration-2400` `--dot-base-duration-300` `--dot-base-duration-400` `--dot-base-duration-50` `--dot-base-duration-500` `--dot-base-duration-600` `--dot-base-easing-accelerate` `--dot-base-easing-decelerate` `--dot-base-easing-emphasized` `--dot-base-easing-expressive` `--dot-base-easing-linear` `--dot-base-easing-overshoot` `--dot-base-easing-pulse` `--dot-base-easing-standard` `--dot-base-easing-symmetric`. Switch: `motion` on `DotProvider` (`full` | `reduced`).
 
 ### Layering
-`--dot-z-index-base` `--dot-z-index-dropdown` `--dot-z-index-modal` `--dot-z-index-overlay` `--dot-z-index-popover` `--dot-z-index-raised` `--dot-z-index-sticky` `--dot-z-index-toast` `--dot-z-index-tooltip`. `DotProvider` also has a `portalRoot` part; popups open in the layer root of the provider (`guide/behaviour`).
+`--dot-z-index-base` `--dot-z-index-dropdown` `--dot-z-index-modal` `--dot-z-index-overlay` `--dot-z-index-popover` `--dot-z-index-raised` `--dot-z-index-sticky` `--dot-z-index-toast` `--dot-z-index-tooltip`. `DotProvider` also has a `portalRoot` part; popups open in the layer root of the provider (server guide on behaviour).
 
 ### Categories without tokens
 - No `--dot-focus-*`, `--dot-neutral-*` or `--dot-overlay-*` token families exist (the server returned 0 tokens for each). A focus border exists as `--dot-border-focus` and `--dot-border-width-focus`; neutral appears as `--dot-tone-neutral-*`; overlay appears as `--dot-bg-overlay` and base overlay colors.
@@ -1633,7 +1630,7 @@ By topic requested:
 - Confirmations: `AlertDialog` ("such as confirming a delete"). Pattern guidance beyond the component entry: Not documented.
 - Notifications: `Toast`, `ToastRegion`, `NotificationCenter`, `Banner`. Pattern guidance: Not documented.
 - Empty states: `EmptyState`; `Table` also documents empty and loading states. Pattern guidance: Not documented.
-- Popups: pass `strategy="fixed"` in apps; list or picker popups take `presentation` (`auto` bottom sheet below 600 px wide, `popover`, `sheet`) (`mcp/rules`, `guide/behaviour`).
+- Popups: pass `strategy="fixed"` in apps; list or picker popups take `presentation` (`auto` bottom sheet below 600 px wide, `popover`, `sheet`) (`mcp/rules`, server guide on behaviour).
 - Name every icon-only control with a text prop (`guide/a11y`).
 
 ## 5. Theming
@@ -1647,7 +1644,7 @@ By topic requested:
 
 ## 6. Left navigation
 
-The system includes it: `SideNav` (organism, `@zui/view-react`): "Sidebar navigation: sections of links with icons and counts, nested rows, the current page, and a collapsed icon rail.". `AppShell` (pattern) has a `navContent` region and `navMode` `side` | `overlay` and takes a `SideNav`. See the `SideNav` and `AppShell` entries above. It does not rely on a separate library according to the server; no other navigation library is named.
+The system includes it: `SideNav` (organism, `@zui/components-react`): "Sidebar navigation: sections of links with icons and counts, nested rows, the current page, and a collapsed icon rail.". `AppShell` (pattern) has a `navContent` region and `navMode` `side` | `overlay` and takes a `SideNav`. See the `SideNav` and `AppShell` entries above. It does not rely on a separate library according to the server; no other navigation library is named.
 
 ## 7. Gaps
 
